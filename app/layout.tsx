@@ -67,7 +67,7 @@ export default function RootLayout({
           src="https://widgets.leadconnectorhq.com/loader.js"
           data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
           data-widget-id="69b34f540ec30059b2c5f9e1"
-          strategy="lazyOnload"
+          strategy="afterInteractive"
         />
       </body>
     </html>
