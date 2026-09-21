@@ -79,7 +79,12 @@ export function LeadForm({
         body: JSON.stringify(payload),
       })
       if (!res.ok) {
-        setError(SUBMIT_ERROR)
+        let detail = ""
+        try {
+          const data = await res.json()
+          if (Array.isArray(data?.issues) && data.issues.length) detail = data.issues.join(" ")
+        } catch {}
+        setError(detail ? `${detail} ${SUBMIT_ERROR}` : SUBMIT_ERROR)
         setLoading(false)
         turnstileRef.current?.reset()
         setTurnstileToken("")

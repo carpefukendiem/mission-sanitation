@@ -14,9 +14,9 @@ function isValidEmail(value: string): boolean {
 }
 
 const leadSchema = z.object({
-  full_name: z.string().trim().min(1, "full_name is required"),
-  email: z.string().trim().min(1, "email is required").refine(isValidEmail, "email is invalid"),
-  phone: z.string().trim().min(1, "phone is required"),
+  full_name: z.string().trim().min(1, "Please enter your name."),
+  email: z.string().trim().min(1, "Please enter your email.").refine(isValidEmail, "Please enter a valid email address."),
+  phone: z.string().trim().min(1, "Please enter your phone number."),
   company: z.string().default(""),
   service_type: z.string().default(""),
   service_area: z.string().default(""),
@@ -121,10 +121,14 @@ export async function handleLead(raw: unknown): Promise<LeadResult> {
     }
   }
 
-  const phone = toE164(parsed.data.phone)
-  if (!phone) {
-    return { status: 400, body: { error: "Invalid lead", issues: ["phone must be a valid US number"] } }
+  // Normalize to E.164 when it's a US number; otherwise keep what the visitor typed.
+  // Never drop a lead over phone formatting — GHL will store it as-is.
+  const rawPhone = parsed.data.phone.trim()
+  const digits = rawPhone.replace(/\D/g, "")
+  if (digits.length < 7) {
+    return { status: 400, body: { error: "Invalid lead", issues: ["Please enter a valid phone number."] } }
   }
+  const phone = toE164(rawPhone) ?? rawPhone
 
   const webhookUrl = process.env.GHL_WEBHOOK_URL?.trim()
   if (!webhookUrl) {
