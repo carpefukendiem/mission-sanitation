@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { SITE } from "@/lib/constants"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/thank-you" },
   title: "Thank You",
   robots: {
     index: false,

@@ -6,9 +6,10 @@ import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { SITE } from "@/lib/constants"
+import { TURNSTILE_SITE_KEY } from "@/lib/turnstile-site-key"
+import { trackEvent } from "@/components/shared/AnalyticsEvents"
 import { ArrowRight, Loader2 } from "lucide-react"
 
-const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ""
 
 const SUBMIT_ERROR = `We could not submit your request. Please call ${SITE.phone} or try again.`
 
@@ -70,6 +71,8 @@ export function LeadForm({
       source,
       page_url: window.location.href,
       website: String(formData.get("website") || ""),
+      turnstileToken,
+      "cf-turnstile-response": turnstileToken,
     }
 
     try {
@@ -90,6 +93,9 @@ export function LeadForm({
         setTurnstileToken("")
         return
       }
+      // Fire the GA4 lead conversion once, on confirmed success only.
+      // The /thank-you page does not fire generate_lead, so there is no double count.
+      trackEvent("generate_lead", { event_category: "lead", form_name: source })
       router.push("/thank-you")
     } catch {
       setError(SUBMIT_ERROR)
@@ -232,7 +238,8 @@ export function LeadForm({
           siteKey={TURNSTILE_SITE_KEY}
           onSuccess={setTurnstileToken}
           onExpire={() => setTurnstileToken("")}
-          options={{ size: "invisible", theme: "light" }}
+          onError={() => setTurnstileToken("")}
+          options={{ theme: "light" }}
         />
       )}
 

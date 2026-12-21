@@ -101,6 +101,44 @@ async function sendBackupEmail(payload: Record<string, string>): Promise<void> {
   }
 }
 
+const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
+
+function turnstileToken(raw: Record<string, unknown>): string {
+  return asString(raw.turnstileToken ?? raw["cf-turnstile-response"] ?? raw.turnstile_token).trim()
+}
+
+/** Verify a Cloudflare Turnstile token server-side. Fails closed. */
+async function verifyTurnstile(token: string): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY?.trim()
+  if (!secret) {
+    console.error("[lead] TURNSTILE_SECRET_KEY is not set; rejecting submission")
+    return false
+  }
+  if (!token) return false
+
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 10_000)
+  try {
+    const res = await fetch(TURNSTILE_VERIFY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ secret, response: token }).toString(),
+      signal: controller.signal,
+    })
+    const data = (await res.json().catch(() => null)) as { success?: boolean; "error-codes"?: string[] } | null
+    if (!data?.success) {
+      console.warn("[lead] Turnstile verification failed", data?.["error-codes"] ?? res.status)
+      return false
+    }
+    return true
+  } catch (err) {
+    console.error("[lead] Turnstile verification error", err)
+    return false
+  } finally {
+    clearTimeout(timeout)
+  }
+}
+
 export async function handleLead(raw: unknown): Promise<LeadResult> {
   if (!isRecord(raw)) {
     return { status: 400, body: { error: "Invalid JSON body" } }
@@ -108,6 +146,17 @@ export async function handleLead(raw: unknown): Promise<LeadResult> {
 
   if (honeypotValue(raw)) {
     return { status: 200, body: { success: true } }
+  }
+
+  // Cloudflare Turnstile: reject missing or invalid tokens before anything is forwarded.
+  if (!(await verifyTurnstile(turnstileToken(raw)))) {
+    return {
+      status: 400,
+      body: {
+        error: "Captcha verification failed",
+        issues: ["Please complete the security check and try again."],
+      },
+    }
   }
 
   const parsed = leadSchema.safeParse(flattenLead(raw))

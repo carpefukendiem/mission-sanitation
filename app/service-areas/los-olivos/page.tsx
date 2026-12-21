@@ -25,6 +25,7 @@ import { SITE, SERVICES, SERVICE_AREAS } from "@/lib/constants"
 import { LeadForm } from "@/components/shared/LeadForm"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/service-areas/los-olivos" },
   title: "Los Olivos Portable Restroom Rentals",
   description:
     "Portable restroom rentals in Los Olivos, CA. Wineries, vineyard events, tasting room events & art galleries. Clean units, reliable service. Call Mission Sanitation at (805) 688-8999.",

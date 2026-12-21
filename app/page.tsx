@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
 import { Phone, ArrowRight, CheckCircle, Star, Truck, Shield, Clock, Building2, PartyPopper, HardHat, Accessibility, Droplets, HandMetal, Sparkles, MapPin } from "lucide-react"
@@ -53,6 +54,10 @@ const REVIEWS = [
     rating: 5,
   },
 ]
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://www.missionsanitation.net/" },
+}
 
 export default function HomePage() {
   return (

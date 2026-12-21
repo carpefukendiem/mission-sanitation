@@ -21,6 +21,7 @@ import { SITE } from "@/lib/constants"
 import { LeadForm } from "@/components/shared/LeadForm"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/portable-restroom-rentals" },
   title: "Portable Restroom Rentals in Solvang & Santa Ynez Valley",
   description:
     "Rent clean, reliable portable restrooms in Solvang, Santa Ynez, Buellton & Los Olivos. Standard, deluxe, and ADA units with delivery, servicing & pickup. Call (805) 688-8999.",

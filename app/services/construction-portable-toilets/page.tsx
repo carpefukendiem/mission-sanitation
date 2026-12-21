@@ -23,6 +23,7 @@ import { SITE } from "@/lib/constants"
 import { LeadForm } from "@/components/shared/LeadForm"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/construction-portable-toilets" },
   title: "Construction Portable Toilets in Solvang & Santa Ynez Valley",
   description:
     "Durable construction portable toilets with regular servicing for job sites in Solvang, Santa Ynez, Buellton & Los Olivos. OSHA-compliant, weekly service. Call (805) 688-8999.",

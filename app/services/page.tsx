@@ -19,6 +19,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { SITE, SERVICES } from "@/lib/constants"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services" },
   title: "Portable Restroom Services in Santa Ynez Valley",
   description:
     "Mission Sanitation offers portable restroom rentals, event restrooms, construction toilets, ADA units, and handwashing stations in Solvang, Santa Ynez, Buellton & Los Olivos.",

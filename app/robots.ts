@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/thank-you"],
       },
     ],
-    sitemap: "https://missionsanitation.net/sitemap.xml",
+    sitemap: "https://www.missionsanitation.net/sitemap.xml",
   }
 }
