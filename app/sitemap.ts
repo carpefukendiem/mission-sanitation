@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next"
 
-const BASE = "https://missionsanitation.net"
+const BASE = "https://www.missionsanitation.net"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const services = [

@@ -8,6 +8,7 @@ import { SITE, SERVICE_AREAS } from "@/lib/constants"
 import { LeadForm } from "@/components/shared/LeadForm"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/service-areas" },
   title: "Service Areas — Portable Restroom Delivery in Santa Ynez Valley",
   description:
     "Mission Sanitation delivers portable restrooms to Solvang, Santa Ynez, Buellton, Los Olivos, and the entire Santa Ynez Valley. Fast delivery, clean units. Call (805) 688-8999.",

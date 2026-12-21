@@ -25,6 +25,7 @@ import { SITE } from "@/lib/constants"
 import { LeadForm } from "@/components/shared/LeadForm"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/handwashing-stations" },
   title: "Handwashing Stations for Rent in Santa Ynez Valley",
   description:
     "Portable handwashing station rentals in Solvang, Santa Ynez, Buellton & Los Olivos. Standalone hand wash units with hot & cold water for events, food service & construction. Call (805) 688-8999.",

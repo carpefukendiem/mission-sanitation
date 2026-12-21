@@ -8,6 +8,7 @@ import { LeadForm } from "@/components/shared/LeadForm"
 import Link from "next/link"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/cleaning-service-process" },
   title: "Our Cleaning & Service Process",
   description:
     "Learn about Mission Sanitation's thorough cleaning and service process. Every portable restroom is inspected, pumped, pressure-washed, sanitized, and restocked before delivery.",

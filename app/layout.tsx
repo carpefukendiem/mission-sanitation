@@ -4,6 +4,7 @@ import Script from "next/script"
 import { Header } from "@/components/shared/Header"
 import { Footer } from "@/components/shared/Footer"
 import { LocalBusinessJsonLd } from "@/components/shared/JsonLd"
+import { AnalyticsEvents } from "@/components/shared/AnalyticsEvents"
 import "./globals.css"
 
 const inter = Inter({
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   },
   description:
     "Clean, reliable portable restroom rentals in Solvang, Santa Ynez, Buellton & Los Olivos. Event, construction & ADA restrooms. Call (805) 688-8999 for a free quote.",
-  metadataBase: new URL("https://missionsanitation.net"),
+  metadataBase: new URL("https://www.missionsanitation.net"),
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -60,6 +61,7 @@ export default function RootLayout({
         </Script>
       </head>
       <body className={`${inter.variable} antialiased font-sans`}>
+        <AnalyticsEvents />
         <Header />
         <main>{children}</main>
         <Footer />

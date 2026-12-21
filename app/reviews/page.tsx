@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { SITE } from "@/lib/constants"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/reviews" },
   title: "Customer Reviews",
   description:
     "Read what customers are saying about Mission Sanitation. 5-star portable restroom rental service trusted by event planners, contractors, and event organizers in the Santa Ynez Valley.",

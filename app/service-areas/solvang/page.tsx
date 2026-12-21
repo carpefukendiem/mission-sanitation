@@ -25,6 +25,7 @@ import { SITE, SERVICES, SERVICE_AREAS } from "@/lib/constants"
 import { LeadForm } from "@/components/shared/LeadForm"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/service-areas/solvang" },
   title: "Solvang Portable Restroom Rentals",
   description:
     "Portable restroom rentals in Solvang, CA — our home base. Events, construction sites & festivals. Clean units, fast delivery. Call Mission Sanitation at (805) 688-8999.",

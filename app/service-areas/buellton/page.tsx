@@ -25,6 +25,7 @@ import { SITE, SERVICES, SERVICE_AREAS } from "@/lib/constants"
 import { LeadForm } from "@/components/shared/LeadForm"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/service-areas/buellton" },
   title: "Buellton Portable Restroom Rentals",
   description:
     "Portable restroom rentals in Buellton, CA. Events, construction, breweries & festivals. Clean units, fast delivery from Solvang. Call Mission Sanitation at (805) 688-8999.",

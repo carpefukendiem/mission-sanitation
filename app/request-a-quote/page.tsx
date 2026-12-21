@@ -7,6 +7,7 @@ import { SITE } from "@/lib/constants"
 import { LeadForm } from "@/components/shared/LeadForm"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/request-a-quote" },
   title: "Request a Quote",
   description:
     "Get a free, no-obligation quote for portable restroom rentals in the Santa Ynez Valley. Fast response from Mission Sanitation — Solvang's trusted sanitation provider.",
